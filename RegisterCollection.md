@@ -1,3 +1,19 @@
+# RegisterCollection 
+
+## Introduction
+The `RegisterCollection` command registers a new NFT collection on Bitcoin using OP_RETURN outputs.
+
+## Command Structure
+```text
+OP_RETURN | OP_15 | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
+``` 
+
+### Field Descriptions
+- **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
+- **`OP_15`** (0x5f): Identifies BRC721 commands.
+- **`BRC721_OP_REGISTER_COLLECTION`** (0x00): Identifies the `RegisterCollection` command.
+- **`H160_ADDRESS`** (20 bytes): Controller's address.
+- **`FLAGS_BYTE`** (1 byte): Configuration options.
 
 ### Byte Structure for Flags
 ```text
@@ -5,11 +21,21 @@ Bit Position:  7 6 5 4 3 2 1 0
 Flag Meaning:  - - - - - - - R
 ```
 
+### Flags Byte
+
+
 - **Bit 0 (LSB)**: `R` - **Rebaseable Property** (1 = enabled, 0 = disabled)  
 - **Bits 1-7**: Reserved for future protocol evolution (must be set to `0` for now)
 
-### Example Usage
-- **`00000001`** = Rebaseable enabled  
-- **`00000000`** = Rebaseable disabled  
-- **`10000001`** = Reserved bits set with rebaseable enabled (not valid yet, reserved for future)
+## Example 
+
+`0x6a500a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f801`
+
+
+### Explanation
+- `0x6a` = OP_RETURN (non-spendable)
+- `0x5f` = OP_15 (BRC721 identifier)
+- `0x00` = RegisterCollection command
+- `a1b2...f8` = Example `H160_ADDRESS`
+- `0x01` = Flags Byte (`Rebaseable` enabled)
 
