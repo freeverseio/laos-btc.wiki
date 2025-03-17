@@ -1,6 +1,3 @@
-# RegisterCollection 
-
-## Introduction
 The `RegisterCollection` command registers a new NFT collection on Bitcoin using OP_RETURN outputs.
 
 ## Command Structure
