@@ -39,3 +39,6 @@ Flag Meaning:  - - - - - - - R
 - `a1b2...f8` = Example `H160_ADDRESS`
 - `0x01` = Flags Byte (`Rebaseable` enabled)
 
+## Validation Rules
+
+1. Any additional bytes after the defined structure will be ignored.
