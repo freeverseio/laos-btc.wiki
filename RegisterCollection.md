@@ -12,14 +12,11 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
 - **`H160_ADDRESS`** (20 bytes): Controller's address.
 - **`FLAGS_BYTE`** (1 byte): Configuration options.
 
-### Byte Structure for Flags
+### Flags Byte
 ```text
 Bit Position:  7 6 5 4 3 2 1 0
 Flag Meaning:  - - - - - - - R
 ```
-
-### Flags Byte
-
 
 - **Bit 0 (LSB)**: `R` - **Rebaseable Property** (1 = enabled, 0 = disabled)  
 - **Bits 1-7**: Reserved for future protocol evolution (must be set to `0` for now)
