@@ -1,4 +1,4 @@
-The `RegisterCollection` command registers a new NFT collection on Bitcoin using OP_RETURN outputs.
+The `RegisterCollection` command registers a new LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
 ## Command Structure
 ```text
