@@ -9,7 +9,7 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
 - **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
 - **`OP_15`** (0x5f): Identifies BRC721 commands.
 - **`BRC721_OP_REGISTER_COLLECTION`** (0x00): Identifies the `RegisterCollection` command.
-- **`H160_ADDRESS`** (20 bytes): Controller's address.
+- **`H160_ADDRESS`** (20 bytes): LAOS collection address.
 - **`FLAGS_BYTE`** (1 byte): Configuration options.
 
 ### Flags Byte
