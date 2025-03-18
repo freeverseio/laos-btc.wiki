@@ -29,14 +29,14 @@ Flag Meaning:  - - - - - - - R
 
 ## Example 
 
-`0x6a500a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f801`
+`0x6a5f00abcffffffffffffffffffffffffffffffffffcba01`
 
 
 ### Explanation
 - `0x6a` = OP_RETURN (non-spendable)
 - `0x5f` = OP_15 (BRC721 identifier)
 - `0x00` = RegisterCollection command
-- `a1b2...f8` = Example `H160_ADDRESS`
+- `abcf...fcba` = Example `H160_ADDRESS`
 - `0x01` = Flags Byte (`Rebaseable` enabled)
 
 ## Validation Rules
