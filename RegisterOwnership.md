@@ -1,5 +1,3 @@
-# RegisterOwnership Command Specification
-
 The `RegisterOwnership` command registers ownership of token slots for a LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
 ## Command Structure
