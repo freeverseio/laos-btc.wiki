@@ -10,15 +10,15 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
 - **`OP_15`** (0x5f): Identifies BRC721 commands.
 - **`BRC721_OP_REGISTER_OWNERSHIP`** (0x01): Identifies the `RegisterOwnership` command.
 - **`COLLECTION_ID`**: LEB128 encoded collection identifier consisting of:
-  - Block number (LEB128 encoded)
-  - Transaction index (LEB128 encoded)
+  - Block number 
+  - Transaction index 
 - **`SLOTS_BUNDLES`**: LEB128 encoded slot bundles:
-  - Number of bundles (LEB128 encoded)
+  - Number of bundles 
   - For each bundle:
-    - Number of ranges in bundle (LEB128 encoded)
+    - Number of ranges in bundle 
     - For each range:
-      - Start value (LEB128 encoded)
-      - End value (LEB128 encoded)
+      - Start value
+      - End value 
 
 ### Input YAML Format
 RegisterOwnership commands are typically specified in YAML files with the following structure:
