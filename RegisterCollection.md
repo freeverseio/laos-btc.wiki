@@ -1,13 +1,17 @@
+# RegisterCollection
+
 The `RegisterCollection` command registers a new LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
 ## OUTPUT_0 Structure
+
 ```text
-OP_RETURN | OP_15 | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
-``` 
+OP_RETURN | OP_15 | BRC721_OP_SIZE | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
+```
 
 ### Field Descriptions
 - **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
 - **`OP_15`** (0x5f): Identifies BRC721 commands.
+- **`BRC721_OP_SIZE`**: LEB128-encoded size of the remaining data in bytes.
 - **`BRC721_OP_REGISTER_COLLECTION`** (0x00): Identifies the `RegisterCollection` command.
 - **`H160_ADDRESS`** (20 bytes): LAOS collection address.
 - **`FLAGS_BYTE`** (1 byte): Configuration options.
@@ -23,14 +27,17 @@ Flag Meaning:  - - - - - - - R
 
 ## Example 
 
-`0x6a5f00abcffffffffffffffffffffffffffffffffffcba01`
+```text
+0x6a5f1600abcffffffffffffffffffffffffffffffffffcba01
+```
 
 Breakdown:
-- `0x6a` = OP_RETURN (non-spendable)
-- `0x5f` = OP_15 (BRC721 identifier)
-- `0x00` = RegisterCollection command
-- `abcf...fcba` = Example `H160_ADDRESS`
-- `0x01` = Flags Byte (`Rebaseable` enabled)
+- `0x6a`: OP_RETURN (non-spendable)
+- `0x5f`: OP_15 (BRC721 identifier)
+- `0x16`: Size of remaining data (22 bytes) in LEB128
+- `0x00`: RegisterCollection command
+- `abcf...fcba`: Example `H160_ADDRESS` (20 bytes)
+- `0x01`: Flags Byte (`Rebaseable` enabled)
 
 ## Validation Rules
 
