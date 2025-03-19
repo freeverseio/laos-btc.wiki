@@ -30,13 +30,13 @@ OP_RETURN | OP_15 | BRC721_OP_SIZE | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_I
 ### Example 1
 
 ```text
-0x6a5f110105070203101102050808012022
+0x6a5f0d0105070203101102050808012022
 ```
 
 Breakdown:
 - `0x6a`: OP_RETURN
 - `0x5f`: OP_15 (BRC721 identifier)
-- `0x11`: Size of remaining data (17 bytes) in LEB128
+- `0x0d`: Size of remaining data (14 bytes) in LEB128
 - `0x01`: RegisterOwnership command
 - `0x05`: Collection block (5) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
@@ -53,13 +53,13 @@ Breakdown:
 ### Example 2
 
 ```text
-0x6a5f12C801070203101102050808012022
+0x6a5f0e01C801070203101102050808012022
 ```
 
 Breakdown:
 - `0x6a`: OP_RETURN
 - `0x5f`: OP_15 (BRC721 identifier)
-- `0x12`: Size of remaining data (18 bytes) in LEB128
+- `0x0e`: Size of remaining data (15 bytes) in LEB128
 - `0x01`: RegisterOwnership command
 - `0xC801`: Collection block (200) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
