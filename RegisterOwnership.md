@@ -20,6 +20,25 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
       - Start value
       - End value 
 
+### example with Collection id "5:7" bundle0 [10..11][2..5][8], bundle1[0x20 .. 0x22]
+```0x6a (OP_RETURN) | 5f (OP_15) | 01 (BRC_REG_OWEN) | 05 (coll_id_block) | 07 ( coll_id_tx ) | 02 (bundle count) | 03 (interval count) | 10 | 11 | 02 | 05 | 08 | 08 | 01 (interval count) | 20 | 22 | skip ......```
+
+
+`0x6a5f0105070203101102050808012022`
+ 
+
+
+N bunder | R0 n intervals LEB128 | I0start (LEB128) | I0end (LEB128) | (1 number let's speak) |
+|R1 n intervar .....
+|RN-1 n internals
+
+[1 bundle] [1..3][14..22][23] ... 
+[2 bundle] [
+--------------------------
+all together => slot_bundles
+
+utxo1 -> receiver
+
 ### Input YAML Format
 RegisterOwnership commands are typically specified in YAML files with the following structure:
 
