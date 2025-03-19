@@ -1,3 +1,86 @@
+```markdown
+# RegisterOwnership
+
+The `RegisterOwnership` command registers ownership of token slots for a LAOS NFT collection on Bitcoin using OP_RETURN outputs.
+
+## Command Structure
+
+```text
+OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
+```
+
+### Field Descriptions
+
+- **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
+- **`OP_15`** (0x5f): Identifies BRC721 commands.
+- **`BRC721_OP_REGISTER_OWNERSHIP`** (0x01): Identifies the `RegisterOwnership` command.
+- **`COLLECTION_ID`**: LEB128-encoded collection identifier consisting of:
+  - Block number (height where collection was registered)
+  - Transaction index within that block
+- **`SLOTS_BUNDLES`**: LEB128-encoded token slot ranges:
+  - Number of bundles
+  - For each bundle:
+    - Number of ranges in bundle
+    - For each range:
+      - Start value (inclusive)
+      - End value (inclusive)
+
+> **Note:** All values after the RegisterOwnership command are encoded in LEB128 format.
+
+## Examples
+
+### Example 1: Collection ID "5:7" with multiple bundles and ranges
+
+```text
+0x6a5f0105070203101102050808012022
+```
+
+Breakdown:
+- `0x6a`: OP_RETURN
+- `0x5f`: OP_15 (BRC721 identifier)
+- `0x01`: RegisterOwnership command
+- `0x05`: Collection block (5) in LEB128
+- `0x07`: Collection tx index (7) in LEB128
+- `0x02`: Bundle count (2) in LEB128
+- First bundle:
+  - `0x03`: Range count (3) in LEB128
+  - `0x10, 0x11`: Range 1 (16-17) in LEB128
+  - `0x02, 0x05`: Range 2 (2-5) in LEB128
+  - `0x08, 0x08`: Range 3 (8-8) in LEB128
+- Second bundle:
+  - `0x01`: Range count (1) in LEB128
+  - `0x20, 0x22`: Range 1 (32-34) in LEB128
+
+### Example 2: Collection ID "200:7" with same bundles structure
+
+```text
+0x6a5f01C801070203101102050808012022
+```
+
+Breakdown:
+- `0x6a`: OP_RETURN
+- `0x5f`: OP_15 (BRC721 identifier)
+- `0x01`: RegisterOwnership command
+- `0xC801`: Collection block (200) in LEB128
+- `0x07`: Collection tx index (7) in LEB128
+- Rest of the encoding is identical to Example 1
+
+## Validation Rules
+
+1. The collection ID must reference a valid, previously registered BRC-721 collection.
+2. Each slot can only be registered once.
+3. The transaction must be authorized by the owner of the collection or a delegate.
+4. The ranges must be valid (start ≤ end).
+5. Any additional bytes after the defined structure will be ignored.
+
+## Notes
+
+- LEB128 encoding provides compact representation for numeric values
+- Each range is inclusive (both start and end values are included in the range)
+- Bundle structure allows efficient grouping of non-contiguous token ranges
+```
+
+
 The `RegisterOwnership` command registers ownership of token slots for a LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
 ## Command Structure output[0]
@@ -45,24 +128,6 @@ all together => slot_bundles
 
 utxo1 -> receiver
 
-### Input YAML Format
-RegisterOwnership commands are typically specified in YAML files with the following structure:
-
-```yaml
-collection_id: <BLOCK>:<TX>
-initial_owner: <BITCOIN_ADDRESS>
-outputs:
-  - slots_bundle: [[<START_1>, <END_1>], [<START_2>, <END_2>], ...]
-    recipient: <BITCOIN_ADDRESS>  
-  - slots_bundle: [[<START_3>]]   # Single value range
-    # No recipient means initial_owner is used
-```
-
-- **`collection_id`**: The collection identifier in format `<BLOCK>:<TX>`
-- **`initial_owner`**: Default recipient Bitcoin address
-- **`outputs`**: List of slot bundles to register
-  - **`slots_bundle`**: List of ranges, each specified as `[start, end]` or `[single_value]`
-  - **`recipient`**: Optional Bitcoin address for this bundle (defaults to initial_owner)
 
 ## Example
 
