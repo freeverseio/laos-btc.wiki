@@ -56,7 +56,7 @@ Breakdown:
 Breakdown:
 - `0x6a`: OP_RETURN
 - `0x5f`: OP_15 (BRC721 identifier)
-_- `0x0f`: bitcoin slice size_
+- _`0x0f`: bitcoin slice size_
 - `0x01`: RegisterOwnership command
 - `0xC801`: Collection block (200) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
