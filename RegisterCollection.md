@@ -26,8 +26,7 @@ Flag Meaning:  - - - - - - - R
 
 `0x6a5f00abcffffffffffffffffffffffffffffffffffcba01`
 
-
-### Explanation
+Breakdown:
 - `0x6a` = OP_RETURN (non-spendable)
 - `0x5f` = OP_15 (BRC721 identifier)
 - `0x00` = RegisterCollection command
