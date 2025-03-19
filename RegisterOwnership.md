@@ -1,6 +1,6 @@
 The `RegisterOwnership` command registers ownership of token slots for a LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
-## Command Structure
+## Output_0 Structure
 
 **`OP_RETURN`** | **`OP_15`** | bitcoin_script_slice( **`BRC721_OP_REGISTER_OWNERSHIP`** | **`COLLECTION_ID`** | **`SLOTS_BUNDLES`** )
 
