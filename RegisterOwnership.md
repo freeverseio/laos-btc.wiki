@@ -26,7 +26,7 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
 
 ## Examples
 
-### Example 1: Collection ID "5:7" 
+### Example 1
 
 ```text
 0x6a5f0105070203101102050808012022
@@ -48,7 +48,7 @@ Breakdown:
   - `0x01`: Range count (1) in LEB128
   - `0x20, 0x22`: Range 1 (32-34) in LEB128
 
-### Example 2: Collection ID "200:7" 
+### Example 2
 
 ```text
 0x6a5f01C801070203101102050808012022
