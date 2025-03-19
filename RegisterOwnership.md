@@ -30,7 +30,7 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
 ```0x6a (OP_RETURN) | 5f (OP_15) | 01 (BRC_REG_OWEN) | C801(coll_id_block) | 07 ( coll_id_tx ) | 02 (bundle count) | 03 (interval count) | 10 | 11 | 02 | 05 | 08 | 08 | 01 (interval count) | 20 | 22 | skip ......```
 
 
-`0x6a5f0105070203101102050808012022`
+`0x6a5f01C801070203101102050808012022`
  
 
 
