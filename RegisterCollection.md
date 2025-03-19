@@ -2,7 +2,7 @@
 
 The `RegisterCollection` command registers a new LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
-## OUTPUT_0 Structure
+## Output_0 Structure
 
 ```text
 OP_RETURN | OP_15 | BRC721_OP_SIZE | BRC721_OP_REGISTER_COLLECTION | H160_ADDRESS | FLAGS_BYTE
