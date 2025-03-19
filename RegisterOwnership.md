@@ -2,9 +2,7 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
 
 ## Command Structure
 
-```text
-OP_RETURN | OP_15 | BRC721_OP_SIZE | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
-```
+**`OP_RETURN`** | **`OP_15`** | bitcoin_script_slice( **`BRC721_OP_REGISTER_OWNERSHIP`** | **`COLLECTION_ID`** | **`SLOTS_BUNDLES`** )
 
 ### Field Descriptions
 
