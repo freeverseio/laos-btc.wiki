@@ -1,15 +1,16 @@
 The `RegisterOwnership` command registers ownership of token slots for a LAOS NFT collection on Bitcoin using OP_RETURN outputs.
 
-## OUTPUT_0 Structure
+## Command Structure
 
 ```text
-OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
+OP_RETURN | OP_15 | BRC721_OP_SIZE | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
 ```
 
 ### Field Descriptions
 
 - **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
 - **`OP_15`** (0x5f): Identifies BRC721 commands.
+- **`BRC721_OP_SIZE`**: LEB128-encoded size of the remaining data in bytes.
 - **`BRC721_OP_REGISTER_OWNERSHIP`** (0x01): Identifies the `RegisterOwnership` command.
 - **`COLLECTION_ID`**: LEB128-encoded collection identifier consisting of:
   - Block number (height where collection was registered)
@@ -22,19 +23,20 @@ OP_RETURN | OP_15 | BRC721_OP_REGISTER_OWNERSHIP | COLLECTION_ID | SLOTS_BUNDLES
       - Start value (inclusive)
       - End value (inclusive)
 
-> **Note:** All values after the RegisterOwnership command are encoded in LEB128 format.
+> **Note:** All values after the OP_15 are encoded in LEB128 format.
 
 ## Examples
 
 ### Example 1
 
 ```text
-0x6a5f0105070203101102050808012022
+0x6a5f110105070203101102050808012022
 ```
 
 Breakdown:
 - `0x6a`: OP_RETURN
 - `0x5f`: OP_15 (BRC721 identifier)
+- `0x11`: Size of remaining data (17 bytes) in LEB128
 - `0x01`: RegisterOwnership command
 - `0x05`: Collection block (5) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
@@ -51,12 +53,13 @@ Breakdown:
 ### Example 2
 
 ```text
-0x6a5f01C801070203101102050808012022
+0x6a5f12C801070203101102050808012022
 ```
 
 Breakdown:
 - `0x6a`: OP_RETURN
 - `0x5f`: OP_15 (BRC721 identifier)
+- `0x12`: Size of remaining data (18 bytes) in LEB128
 - `0x01`: RegisterOwnership command
 - `0xC801`: Collection block (200) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
