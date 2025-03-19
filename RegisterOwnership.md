@@ -27,7 +27,7 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
 ### Example 1
 
 ```text
-0x6a5f0d0105070203101102050808012022
+0x6a5f0e0105070203101102050808012022
 ```
 
 Breakdown:
