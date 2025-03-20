@@ -1,4 +1,4 @@
-BRC721 Protocol
+### BRC721 Protocol
 
 Welcome to the LAOS-BTC wiki! This documentation covers the BRC721 protocol, a standard for Non-Fungible Tokens (NFTs) on Bitcoin.
 
