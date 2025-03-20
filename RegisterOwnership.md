@@ -2,12 +2,12 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
 
 ## Output_0 Structure
 
-**`OP_RETURN`** | **`OP_15`** | bitcoin_script_slice( **`BRC721_OP_REGISTER_OWNERSHIP`** | **`COLLECTION_ID`** | **`SLOTS_BUNDLES`** )
+**`OP_RETURN`** | **`OP_PUSHNUM_15`** | bitcoin_slice( **`BRC721_OP_REGISTER_OWNERSHIP`** | **`COLLECTION_ID`** | **`SLOTS_BUNDLES`** )
 
 ### Field Descriptions
 
 - **`OP_RETURN`** (0x6a): Marks the output as non-spendable.
-- **`OP_15`** (0x5f): Identifies BRC721 commands.
+- **`OP_PUSHNUM_15`** (0x5f): Identifies BRC721 commands.
 - **`BRC721_OP_REGISTER_OWNERSHIP`** (0x01): Identifies the `RegisterOwnership` command.
 - **`COLLECTION_ID`**: LEB128-encoded collection identifier consisting of:
   - Block number (height where collection was registered)
@@ -32,7 +32,7 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
 
 Breakdown:
 - `0x6a`: OP_RETURN
-- `0x5f`: OP_15 (BRC721 identifier)
+- `0x5f`: OP_PUSHNUM_15 
 - _`0x0e`: bitcoin slice size_
 - `0x01`: RegisterOwnership command
 - `0x05`: Collection block (5) in LEB128
@@ -55,7 +55,7 @@ Breakdown:
 
 Breakdown:
 - `0x6a`: OP_RETURN
-- `0x5f`: OP_15 (BRC721 identifier)
+- `0x5f`: OP_PUSHNUM_15 
 - _`0x0f`: bitcoin slice size_
 - `0x01`: RegisterOwnership command
 - `0xC801`: Collection block (200) in LEB128
