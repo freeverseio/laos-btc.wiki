@@ -20,8 +20,6 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
       - Start value (inclusive)
       - End value (inclusive)
 
-> **Note:** All values after the OP_15 are encoded in LEB128 format.
-
 ## Examples
 
 ### Example 1
