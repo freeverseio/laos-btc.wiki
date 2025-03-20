@@ -27,7 +27,7 @@ The BRC721 protocol currently supports the following core operations:
 
 Each BRC721 command follows this general structure:
 
-`OP_RETURN` | `OP_15` | bitcoin_slice( `OPERATION_CODE` | `OPERATION_SPECIFIC_DATA` ) 
+`OP_RETURN` | `OP_PUSHNUM_15` | bitcoin_slice( `OPERATION_CODE` | `OPERATION_SPECIFIC_DATA` ) 
 
 
 ## Protocol Features
