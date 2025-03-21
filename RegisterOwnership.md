@@ -43,16 +43,47 @@ Breakdown:
   - `0x01`: Range count (1) in LEB128
   - `0x20, 0x22`: Range 1 (32-34) in LEB128
 
-## Validation Rules
+## Syntax Validation Rules
+
+If any of the following syntax checks fail, the transaction is completely disregarded:
+
+1. Slot ranges must be valid (start ≤ end).
+1. Slot ranges must not overlap, either within a bundle or across multiple bundles. In other words, each registered slot must belong to only one bundle.
+1. `Output_0` must not contain any additional bytes beyond the defined structure.
+1. The number of outputs in the transaction, including Output_0, must be ≥ `(Number of bundles + 1)`
+
+## Transaction Input Validation Rules
+
+If any of the following syntax checks fail, the transaction is completely disregarded:
+
+1. The transaction must contain at least one input, namely Input_0.
+1. This input must be a P2TR input (other schemes are not supported in v1). For later reference, we define its lock-script as `P2TR-lock-script`.
+
+## State-Related Validation Rules
 
 1. The collection ID must reference a valid, previously registered BRC-721 collection.
-2. Slot ranges must not overlap, neither within bundles, nor across bundles. In other words, one slot can only be in one bundle.
-3. The transaction must be authorized by the owner of the collection or a delegate.
-4. The ranges must be valid (start ≤ end).
-5. The recipient of each transaction output becomes the owner of the specified tokens
-6. If Output_0 contains additional bytes beyond this structure, the transaction is considered invalid by the protocol, and hence, completely disregarded.
+1. All slots registered in this TX must be new: none can have been registered in any previous TX. 
 
-Note that the offline protocol, which maintains a state (has access to previous transactions) will consider that the transaction is invalid and hence, completely disregard it: 
-* If one of the slots referenced in this command has already been registered in a previous transaction,
+## Token ID and Ownership Assignment
 
+1. The lock-script of each of UTXO determines the owner of all NFTs contained in that UTXO.
+1. The tokenID assigned to each NFT in each UTXO is:
+```
+initOwner = RIPEMD-160(SHA-256( P2TR-lock-script ))
+tokenId = concat( slot, initOwner )
+```
 
+## Order assignment
+
+Within each output UTXO, all registered NFTs inherit a natural left-to-right order. For example, if a UTXO has the following slot ranges in the OP_RETURN output: `[10,11][3,4]`, the resulting order is `10,11,3,4`.
+
+More precisely, since a token is uniquely identified by the pair (BitcoinCollectionId, tokenID), the sorting follows:
+
+| UTXO index | tokenId |
+|---------------|---------------|
+| 0        | `BitcoinCollectionID : concat(10, h160(input0-signer))` |
+| 1        | `BitcoinCollectionID : concat(11, h160(input0-signer))` |
+| 3        | `BitcoinCollectionID : concat(3, h160(input0-signer))` |
+| 4        | `BitcoinCollectionID : concat(4, h160(input0-signer))` |
+
+Although after a register ownership transaction all `BitcoinCollectionID` values and all `h160(input0-signer)` values remain the same, this will not necessarily be the case after mix transactions.
