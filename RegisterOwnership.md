@@ -47,11 +47,12 @@ Breakdown:
 
 1. The collection ID must reference a valid, previously registered BRC-721 collection.
 2. Slot ranges must not overlap, neither within bundles, nor across bundles. In other words, one slot can only be in one bundle.
-3. If one of the slots referenced in this command has already been registered in a previous transaction, the transaction is considered invalid and hence, completely disregarded.
-4. The transaction must be authorized by the owner of the collection or a delegate.
-5. The ranges must be valid (start ≤ end).
-6. The recipient of each output becomes the owner of the specified token slots
-7. If Output_0 contains additional bytes beyond this structure, the transaction is considered invalid by the protocol, and hence, completely disregarded.
+3. The transaction must be authorized by the owner of the collection or a delegate.
+4. The ranges must be valid (start ≤ end).
+5. The recipient of each transaction output becomes the owner of the specified tokens
+6. If Output_0 contains additional bytes beyond this structure, the transaction is considered invalid by the protocol, and hence, completely disregarded.
 
+Note that the offline protocol, which maintains a state (has access to previous transactions) will consider that the transaction is invalid and hence, completely disregard it: 
+* If one of the slots referenced in this command has already been registered in a previous transaction,
 
 
