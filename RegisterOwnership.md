@@ -22,31 +22,6 @@ The `RegisterOwnership` command registers ownership of token slots for a LAOS NF
 
 ## Examples
 
-### Example 1
-
-```text
-0x6a5f0e0105070203101102050808012022
-```
-
-Breakdown:
-- `0x6a`: OP_RETURN
-- `0x5f`: OP_PUSHNUM_15 
-- _`0x0e`: bitcoin slice size_
-- `0x01`: RegisterOwnership command
-- `0x05`: Collection block (5) in LEB128
-- `0x07`: Collection tx index (7) in LEB128
-- `0x02`: Bundle count (2) in LEB128
-- First bundle:
-  - `0x03`: Range count (3) in LEB128
-  - `0x10, 0x11`: Range 1 (16-17) in LEB128
-  - `0x02, 0x05`: Range 2 (2-5) in LEB128
-  - `0x08, 0x08`: Range 3 (8-8) in LEB128
-- Second bundle:
-  - `0x01`: Range count (1) in LEB128
-  - `0x20, 0x22`: Range 1 (32-34) in LEB128
-
-### Example 2
-
 ```text
 0x6a5f0f01C801070203101102050808012022
 ```
@@ -58,7 +33,15 @@ Breakdown:
 - `0x01`: RegisterOwnership command
 - `0xC801`: Collection block (200) in LEB128
 - `0x07`: Collection tx index (7) in LEB128
-- Rest of the encoding is identical to Example 1
+- `0x02`: Bundle count (2) in LEB128
+- First bundle:
+  - `0x03`: Range count (3) in LEB128
+  - `0x10, 0x11`: Range 1 (16-17) in LEB128
+  - `0x02, 0x05`: Range 2 (2-5) in LEB128
+  - `0x08, 0x08`: Range 3 (8-8) in LEB128
+- Second bundle:
+  - `0x01`: Range count (1) in LEB128
+  - `0x20, 0x22`: Range 1 (32-34) in LEB128
 
 ## Validation Rules
 
