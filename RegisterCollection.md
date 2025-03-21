@@ -30,7 +30,7 @@ Flag Meaning:  - - - - - - - R
 
 Breakdown:
 - `0x6a`: OP_RETURN (non-spendable)
-- `0x5f`: OP_15 (BRC721 identifier)
+- `0x5f`: OP_PUSHNUM_15 (BRC721 identifier)
 - _`0x16`: bitcoin slice size_
 - `0x00`: RegisterCollection command
 - `abcf...fcba`: Example `H160_ADDRESS` (20 bytes)
