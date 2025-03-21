@@ -10,7 +10,7 @@ The BRC721 protocol enables the creation and management of NFT collections on Bi
 
 All BRC721 protocol commands start with:
 - **`OP_RETURN`** (0x6a): Marks the output as non-spendable
-- **`OP_PUSHNUM_15`** (0x5f): Identifies this as a BRC721 protocol command
+- **`OP_PUSHNUM_15`** (0x5f): Identifies this as a BRC721 protocol
 
 Following these identifiers, each command includes a specific operation code and operation-specific data.
 
